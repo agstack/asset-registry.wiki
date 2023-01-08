@@ -14,3 +14,27 @@ Database tables Schema design
 > _geo_id_ is the foreign key from the middle table
 
 > _geo_data_ is the json string containing the keys as resolution levels and values as the S2 cell tokens
+
+***
+### Cells Geo Ids middle table
+> **cells_geo_ids**
+***
+| id (_PK_)  | geo_id (_FK_) | cell_id (_FK_) |
+| ------------- | ------------- | ------------- |
+| 1  | 1  | 1  |
+| 1  | 1  | 2  |
+| 1  | 2  | 2  |
+
+> _geo_id_ is the foreign key from the geo_ids table
+
+> **cell_id** is the foreign key from the s2_cell_tokens table
+
+***
+### S2 cell tokens table
+> **s2_cell_tokens**
+***
+| id (_PK_)  | cell_token |
+| ------------- | ------------- |
+| 1  | 391905dc  |
+| 2  | 39191  |
+| 3  | 39190674  |
