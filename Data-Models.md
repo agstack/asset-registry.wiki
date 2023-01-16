@@ -22,8 +22,8 @@ Database tables Schema design
 | id (_PK_)  | geo_id (_FK_) | cell_id (_FK_) |
 | ------------- | ------------- | ------------- |
 | 1  | 1  | 1  |
-| 1  | 1  | 2  |
-| 1  | 2  | 2  |
+| 2  | 1  | 2  |
+| 3  | 2  | 2  |
 
 > _geo_id_ is the foreign key from the geo_ids table
 
