@@ -15,6 +15,8 @@ Database tables Schema design
 
 > _geo_data_ is the json string containing the keys as resolution levels and values as the S2 cell tokens
 
+> _authority_token_ is the token associated with a Domain
+
 ***
 ### Cells Geo Ids middle table
 > **cells_geo_ids**
