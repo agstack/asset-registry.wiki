@@ -1,5 +1,5 @@
 # APIs
-`Register Field Boundary` `POST`
+`Register Field Boundary` `POST` `PRIVATE`
 
 url: `<baseUrl>/register-field-boundary`
 
@@ -12,10 +12,13 @@ Register a field boundary (_polygon_) against a **Geo Id**
 > JSON body
 ```
 {
-	"wkt": "POLYGON ((74.39001566644771 31.48473814269933,74.38997275110347 31.484006193481502,74.39048773523433 31.484115986229234,74.39001566644771 31.48473814269933))"
+    "wkt": "POLYGON((74.37392830848694 31.477080541856836,74.3768572807312 31.478022995170008,74.37714695930481 31.47740079404731,74.37631011009216 31.477016491287213,74.37425017356873 31.47641258376136,74.37392830848694 31.477080541856836))",
+    "s2_index": "8,13,15,18,19,20"
 }
 ```
 > > Polygon is defined using a _Well Known Text_ (wkt) string
+
+> > s2_index defines which S2 index cell tokens to be returned in the response
 
 * Response:
 ```
@@ -31,7 +34,7 @@ Register a field boundary (_polygon_) against a **Geo Id**
 [S2 Resolution Level / S2 Cell Tokens]( https://s2geometry.io/resources/s2cell_statistics.html)
 ***
 
-`Fetch Overlapping Fields` `POST`
+`Fetch Overlapping Fields` `POST` `Private`
 
 url: `<baseUrl>/fetch-overlapping-fields`
 
@@ -46,11 +49,14 @@ Fetch the overlapping fields for a certain threshold, returning the field’s ge
 {
 	"wkt": "POLYGON ((74.35855950604382 31.479723509875665,74.36619843731823 31.473830840390207,74.37044705639782 31.47968691058925,74.35855950604382 31.479723509875665))",
 	"resolution_level": 13,
-	"threshold": 90
+	"threshold": 90,
+        "domain": "test.com"
 }
 ```
 
 > > Polygon is defined using a _Well Known Text_ (wkt) string
+
+> > domain is an optional string, filter fields by a specific domain
 
 * Response:
 ```
@@ -61,14 +67,16 @@ Fetch the overlapping fields for a certain threshold, returning the field’s ge
 ```
 ***
 
-`Fetch a Field` `GET`
+`Fetch a Field` `GET` `PUBLIC`
 
-url: `<baseUrl>//fetch-field/<geo_id>`
+url: `<baseUrl>//fetch-field/<geo_id>?s2_index=8,13,15,18,19,20`
 
 Received in query param a geo_id, fetch the relevant geo JSON
 
 * Headers:
 > none
+
+> > s2_index defines which S2 index cell tokens to be returned in the response
 
 * Response:
 ```
@@ -80,7 +88,7 @@ Received in query param a geo_id, fetch the relevant geo JSON
 ```
 ***
 
-`Get percentage overlap of two Fields` `POST`
+`Get percentage overlap of two Fields` `POST` `PUBLIC`
 
 url: `<baseUrl>/get-percentage-overlap-two-fields`
 
@@ -108,7 +116,7 @@ Passed in 2 Geo Ids, determine what is the percentage overlap of the two fields
 ```
 ***
 
-`Fetch fields for a Point` `POST`
+`Fetch fields for a Point` `POST` `PRIVATE`
 
 url: `<baseUrl>/fetch-fields-for-a-point`
 
@@ -125,11 +133,17 @@ Two stage search
 ```
 {
 	"latitude": 31.47704430446457,
-	"longitude": 74.37510786779589
+	"longitude": 74.37510786779589,
+        "s2_index": "8,13,15,18,19,20",
+        "domain": "test.com"
 }
 ```
 
 > > Polygon is defined using a _Well Known Text_ (wkt) string
+
+> > domain is an optional string, filter fields by a specific domain
+
+> > s2_index defines which S2 index cell tokens to be returned in the response
 
 * Response:
 ```
@@ -162,7 +176,7 @@ Two stage search
 ```
 ***
 
-`Fetch Bounding Box Fields` `POST`
+`Fetch Bounding Box Fields` `POST` `PRIVATE`
 
 url: `<baseUrl>/fetch-bounding-box-fields`
 
@@ -177,9 +191,12 @@ Fetch the fields intersecting the _Bounding Box_
 ```
 {
 	"latitudes": "31.477779423633137 31.478602920901388 31.474320655972566 31.47543699178076",
-	"longitudes": "74.3729835582561 74.38032208212084 74.37404571302599 74.38112674482531"
+	"longitudes": "74.3729835582561 74.38032208212084 74.37404571302599 74.38112674482531",
+        "s2_index": "8,13,15,18,19,20"
 }
 ```
+
+> > s2_index defines which S2 index cell tokens to be returned in the response
 
 * Response:
 ```
